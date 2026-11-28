@@ -7,7 +7,7 @@ through the game's own input layer.
 This is one of three related repositories:
 
 - [HK_RL](https://github.com/ymy676/HK_RL): environment, model, and PPO training
-- [HKRLEnvV2](https://github.com/ymy676/HKRLEnvV2): writes game state as JSON Lines
+- [HKRLEnv](https://github.com/ymy676/HKRLEnv): writes game state as JSON Lines
 - HKRLReceiver (this repository): receives actions and controls the knight
 
 ## How it works
@@ -120,7 +120,7 @@ Set `HKRL_INSTANCE_CONFIG` to a JSON file before launching each process:
 HKRL_INSTANCE_CONFIG=C:\run\instances\instance_002.json
 ```
 
-The same file is read by HKRLEnvV2. Each side uses the keys it knows and ignores the rest.
+The same file is read by the HKRLEnv state mod. Each side uses the keys it knows and ignores the rest.
 
 Unity refuses to start a second process from the same executable path. On Windows, launch
 extra processes through a directory junction. `scripts/launch_live_instances.py` in HK_RL
