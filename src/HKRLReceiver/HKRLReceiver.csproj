@@ -1,0 +1,75 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    HKRLReceiver - the game-side input receiver.
+
+    The protocol layer lives in HKRLReceiver.Core (no game dependency, unit-tested offline).
+    This project is only the thin adapter that binds the Core to Hollow Knight: a Modding API
+    entry point, a MonoMod hook that pumps the receiver on the main thread, and a sink that
+    overlays the requested buttons onto the game's own InputHandler.
+
+    LOADER NOTE: this install ships the Hollow Knight Modding API, not BepInEx.  The only
+    loader-specific code is HKRLReceiverMod; a BepInEx BaseUnityPlugin calling the same
+    ReceiverPlugin.Start would be a drop-in.
+
+    HKRefs must point at Hollow Knight's Managed folder.  Override on the command line with
+    -p:HKRefs=<path> if the game lives elsewhere.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>HKRLReceiver</AssemblyName>
+    <RootNamespace>HKRLReceiver</RootNamespace>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Version>0.1.0</Version>
+    <HKRefs Condition="'$(HKRefs)' == ''">E:\Games\Hollow Knight V 1.5.78.11833\hollow_knight\Hollow Knight\Hollow Knight_Data\Managed</HKRefs>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HKRLReceiver.Core\HKRLReceiver.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Game assemblies, referenced but not copied (Private=False): only HKRLReceiver.dll
+         and HKRLReceiver.Core.dll ship.  MMHOOK_Assembly-CSharp supplies the Modding API's
+         MonoMod hook surface (the On. namespace) used to hook InputHandler.Update.  This
+         install has no Harmony, so no Harmony package is referenced. -->
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(HKRefs)\Assembly-CSharp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(HKRefs)\UnityEngine.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(HKRefs)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(HKRefs)\Newtonsoft.Json.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="MMHOOK_Assembly-CSharp">
+      <HintPath>$(HKRefs)\MMHOOK_Assembly-CSharp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <!-- The hook surface for PlayMakerFSM.Update: the game's spell input is read inside a
+         PlayMaker fsm update, which runs before InputHandler.Update. -->
+    <Reference Include="MMHOOK_PlayMaker">
+      <HintPath>$(HKRefs)\MMHOOK_PlayMaker.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <!-- Needed to resolve FSMUtility's overloads: one of them takes an FsmEvent, even
+         though the HUD restore calls the (GameObject, string) overload. -->
+    <Reference Include="PlayMaker">
+      <HintPath>$(HKRefs)\PlayMaker.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+  </ItemGroup>
+
+</Project>

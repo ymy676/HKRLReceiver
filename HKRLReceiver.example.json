@@ -1,0 +1,7 @@
+{
+  "_comment": "Copy next to HKRLReceiver.dll as HKRLReceiver.json. instance_id and host:port must match the Python instance's id and action_endpoint (configs/live_example.yaml uses hollow_knight_0 on 127.0.0.1:8765).",
+  "instance_id": "hollow_knight_0",
+  "host": "127.0.0.1",
+  "port": 8765,
+  "enabled": true
+}

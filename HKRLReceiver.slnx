@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/HKRLReceiver.Core/HKRLReceiver.Core.csproj" />
+    <Project Path="src/HKRLReceiver/HKRLReceiver.csproj" />
+  </Folder>
+</Solution>

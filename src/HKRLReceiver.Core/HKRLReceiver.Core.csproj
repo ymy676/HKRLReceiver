@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    HKRLReceiver.Core - the receiver's protocol layer.
+
+    Deliberately free of any Unity, BepInEx or Hollow Knight dependency: this is the part
+    that can be built and unit-tested with nothing but the .NET SDK, so the wire protocol,
+    the request-id de-duplication and the ack lifecycle are all proven offline.
+
+    Target is netstandard2.0 so the same assembly is consumed by the net48 game plugin and
+    by the net8.0 test project.
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <RootNamespace>HKRLReceiver.Core</RootNamespace>
+    <AssemblyName>HKRLReceiver.Core</AssemblyName>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- JSON only.  Compile-time only: PrivateAssets/ExcludeAssets stop the package flowing
+         into the plugin, which instead binds to the Newtonsoft.Json.dll already present in
+         Hollow Knight's Managed folder (see the plugin csproj). -->
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3">
+      <PrivateAssets>all</PrivateAssets>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+</Project>
