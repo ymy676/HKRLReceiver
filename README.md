@@ -71,13 +71,8 @@ The mod uses MonoMod hooks and the Modding API. It does not use BepInEx or Harmo
 dotnet build HKRLReceiver.slnx -c Release
 ```
 
-The game path defaults to:
-
-```
-E:\Games\Hollow Knight V 1.5.78.11833\hollow_knight\Hollow Knight\Hollow Knight_Data\Managed
-```
-
-Override it if the game is elsewhere:
+The project's default `HKRefs` points at the development install. Override it if the game
+is elsewhere:
 
 ```powershell
 dotnet build src/HKRLReceiver/HKRLReceiver.csproj -c Release -p:HKRefs="D:\...\Hollow Knight_Data\Managed"
